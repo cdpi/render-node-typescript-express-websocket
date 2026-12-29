@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: render-node-typescript-express-websocket
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health.json
+    envVars:
+      - key: NODE_ENV
+        value: production
