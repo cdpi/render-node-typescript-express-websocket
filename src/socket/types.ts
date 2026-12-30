@@ -1,15 +1,4 @@
 
-interface ClientToServerEvents
-	{
-	hello: (name: string) => void;
-	}
-
-interface ServerToClientEvents
-	{
-	hello: (name: string) => void;
-	}
-
-
 /**
  * Types for the events received from the clients.
  *
@@ -42,6 +31,4 @@ interface ServerToClientEvents
 
 export
 	{
-	ClientToServerEvents,
-	ServerToClientEvents
 	};
