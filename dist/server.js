@@ -1,3 +1,8 @@
-import { httpServer } from './http/server.js';
+import { createServer } from 'node:http';
+import { createWebSite } from './website/express.js';
+import { attachSocketIO } from './ws/server.js';
+const website = createWebSite();
+const server = createServer(website);
+attachSocketIO(server);
 const port = Number(process.env.PORT || 3000);
-httpServer.listen(port);
+server.listen(port);
