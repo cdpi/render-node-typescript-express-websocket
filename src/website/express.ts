@@ -1,6 +1,7 @@
 
 import { join, resolve } from 'node:path';
 import express, { type Express, type Request, type Response } from 'express';
+import router from './router.js';
 
 function createWebSite(): Express
 	{
@@ -14,6 +15,9 @@ function createWebSite(): Express
 	website.use(express.static(join(resolve('.'), 'public'), cache));
 
 	website.use(express.json());
+
+	website.use('/abc', router);
+	website.use('/xyz', router);
 
 	website.get('/health.json', (request: Request, response: Response) => response.json({ ok: true }));
 
