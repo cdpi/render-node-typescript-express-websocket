@@ -43,5 +43,37 @@ font-style: normal;
 }
 -->
 
+<input id="message">
+<button id="send">Envoyer</button>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+const socket = io();
+
+document.querySelector('#send').addEventListener('click', e =>
+	{
+	e.preventDefault();
+
+	const input = document.querySelector('#message');
+
+	const message = input.value.trim();
+
+	if (message)
+		{
+		socket.emit('chat message', message);
+
+		input.value = '';
+		}
+	});
+
+socket.on('chat message', message =>
+	{
+	console.log(message);
+	});
+
+</script>
+
 </body>
 </html>

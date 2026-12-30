@@ -1,7 +1,6 @@
 
 import { Server as HTTPServer } from 'node:http';
 import { Server as SocketServer } from 'socket.io';
-//import { ClientToServerEvents, ServerToClientEvents } from './types.js';
 
 function attachSocketIO(httpServer: HTTPServer): void
 	{
@@ -13,12 +12,21 @@ function attachSocketIO(httpServer: HTTPServer): void
 
 	const socketServer = new SocketServer(httpServer, options);
 
-	/*
-	io.on('connection', (socket: Socket) =>
+	socketServer.on('connection', (socket) =>
 		{
-		//socket.on('sddsd', ()=>{});
+		console.log('A user connected');
+
+		socket.on('chat message', (msg) =>
+			{
+			console.log('Message received:', msg);
+			socketServer.emit('chat message', msg);
+			});
+
+		socket.on('disconnect', () =>
+			{
+			console.log('A user disconnected');
+			});
 		});
-	*/
 	}
 
 export
